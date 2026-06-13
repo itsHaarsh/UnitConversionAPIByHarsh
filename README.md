@@ -149,9 +149,3 @@ unitflow/
 
 ---
 
-## Design Decisions
-
-- **Single repository** — frontend and backend are co-deployed and co-developed; keeping them together simplifies PRs, CI/CD, and onboarding.
-- **Factor-based conversion** — all units store a factor relative to a base unit. Converting A → B is `value × factorA ÷ factorB`. Temperature is handled separately due to its non-linear offset formulas.
-- **Interface-driven service** — `IConversionService` is injected into the controller, making the conversion logic independently testable and swappable.
-- **Vite proxy** — in development, Vite proxies `/api` to the .NET backend, so no CORS configuration is needed in production builds.
